@@ -9,7 +9,7 @@
       speeds: [7, 13, 20],
       alpha: [0.16, 0.24, 0.32],
       band: 0.34,
-      color: "rgba(26, 20, 22, 1)"
+      color: "rgba(22, 20, 21, 1)"
     },
     petal: {
       desktop: 8,

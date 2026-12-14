@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <g stroke="#d9d4dc" stroke-width="1.6" stroke-linejoin="miter" vector-effect="non-scaling-stroke">
-    <path d="M32 3 L32 61 M4 32 L60 32"/>
-    <path d="M32 16 L37 32 L32 48 L27 32 Z"/>
+  <g stroke="#d9d4dc" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="butt" vector-effect="non-scaling-stroke" fill="none">
+    <path d="M32 2 V62 M2 32 H62"/>
+    <path d="M32 8 L36 15 M32 8 L28 15"/>
+    <path d="M32 56 L36 49 M32 56 L28 49"/>
+    <path d="M8 32 L15 28 M8 32 L15 36"/>
+    <path d="M56 32 L49 28 M56 32 L49 36"/>
     <path d="M18 18 L46 46 M46 18 L18 46" stroke-width="1.2"/>
-    <path d="M32 8 L35 14 L29 14 Z M32 56 L35 50 L29 50 Z M8 32 L14 29 L14 35 Z M56 32 L50 29 L50 35 Z" stroke-width="1.2"/>
   </g>
 </svg>

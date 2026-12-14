@@ -131,14 +131,14 @@
   height: 30px;
   opacity: 0.9;
   background-size: 96px 30px;
-  background-image: url("../img/ornaments/border.svg");
+  background-image: url("../img/ornaments/border.svg?v=5");
 }
 
 .lace-rule {
   height: 22px;
   max-width: 280px;
   opacity: 0.95;
-  background-image: url("../img/ornaments/divider.svg");
+  background-image: url("../img/ornaments/divider.svg?v=5");
 }
 
 .vow__seal img {
@@ -152,7 +152,7 @@
   display: block;
   height: 18px;
   margin: 8px auto 0;
-  background: url("../img/ornaments/divider.svg") center / 220px 18px no-repeat;
+  background: url("../img/ornaments/divider.svg?v=5") center / 220px 18px no-repeat;
   pointer-events: none;
 }
 
@@ -162,7 +162,7 @@
   width: 32px;
   height: 32px;
   border: 0;
-  background: url("../img/ornaments/corner.svg?v=3") center / contain no-repeat;
+  background: url("../img/ornaments/corner.svg?v=5") center / contain no-repeat;
 }
 
 .cal::after { transform: scaleX(-1); }
@@ -174,12 +174,12 @@
   height: 18px;
   top: 6px;
   opacity: 0.95;
-  background: url("../img/ornaments/divider.svg") center / 240px 18px no-repeat;
+  background: url("../img/ornaments/divider.svg?v=5") center / 240px 18px no-repeat;
 }
 
 .memory__dialog::before,
 .memory__dialog::after {
-  background-image: url("../img/ornaments/border.svg");
+  background-image: url("../img/ornaments/border.svg?v=5");
   background-size: 72px 14px;
   opacity: 0.85;
 }

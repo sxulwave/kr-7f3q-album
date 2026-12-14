@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 40" fill="none">
-  <g stroke="#d9d4dc" stroke-width="1.6" stroke-linejoin="miter" vector-effect="non-scaling-stroke">
-    <path d="M6 20 H132 M228 20 H354"/>
-    <path d="M6 20 L16 13 M6 20 L16 27 M354 20 L344 13 M354 20 L344 27"/>
-    <path d="M58 20 L66 12 L74 20 L66 28 Z M286 20 L294 12 L302 20 L294 28 Z"/>
-    <path d="M118 20 C128 10 140 10 146 20 C140 30 128 30 118 20"/>
-    <path d="M242 20 C232 10 220 10 214 20 C220 30 232 30 242 20"/>
-    <path d="M180 3 V37 M158 20 H202"/>
-    <path d="M168 10 L192 30 M192 10 L168 30" stroke-width="1.2"/>
-    <path d="M180 10 L184 20 L180 30 L176 20 Z"/>
+  <defs>
+    <g id="div-half" stroke="#d9d4dc" stroke-width="1.5" fill="none" stroke-linejoin="miter" stroke-linecap="butt" vector-effect="non-scaling-stroke">
+      <path d="M178 20 H6"/>
+      <path d="M6 20 L18 12 L14 20 L18 28 Z"/>
+      <path d="M64 20 L70 13 L76 20 L70 27 Z"/>
+      <path d="M108 20 C122 8 142 8 152 20"/>
+      <path d="M152 20 L146 13"/>
+      <path d="M128 20 L132 14 L136 20"/>
+    </g>
+  </defs>
+  <use href="#div-half"/>
+  <use href="#div-half" transform="translate(360 0) scale(-1 1)"/>
+  <g stroke="#d9d4dc" stroke-width="1.5" fill="none" stroke-linejoin="miter" vector-effect="non-scaling-stroke">
+    <path d="M180 3 V37 M162 20 H198"/>
+    <path d="M170 10 L190 30 M190 10 L170 30" stroke-width="1.2"/>
   </g>
 </svg>

@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <g stroke="#d9d4dc" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="butt" vector-effect="non-scaling-stroke" fill="none">
-    <path d="M16 20 H112"/>
-    <path d="M20 16 V112"/>
-    <path d="M98 12 L114 20 L98 28"/>
-    <path d="M12 98 L20 114 L28 98"/>
-    <path d="M20 2 V38 M2 20 H38"/>
-    <path d="M8 8 L32 32 M32 8 L8 32"/>
-    <path d="M34 34 C52 28 58 48 74 44"/>
-    <path d="M34 34 C28 52 48 58 44 74"/>
-    <path d="M42 42 C32 48 36 62 50 60"/>
-    <path d="M42 42 C48 32 62 36 60 50"/>
+    <path d="M18 22 H116"/>
+    <path d="M22 18 V116"/>
+    <path d="M102 14 L116 22 L102 30"/>
+    <path d="M14 102 L22 116 L30 102"/>
+    <path d="M22 2 V42 M2 22 H42"/>
+    <path d="M10 10 L34 34 M34 10 L10 34"/>
+    <path d="M36 36 C60 28 66 50 82 44"/>
+    <path d="M82 44 L74 38"/>
+    <path d="M36 36 C28 60 50 66 44 82"/>
+    <path d="M44 82 L38 74"/>
+    <path d="M50 50 L66 40 L58 56"/>
+    <path d="M50 50 L40 66 L56 58"/>
+    <path d="M70 22 L74 14 L78 22"/>
+    <path d="M22 70 L14 74 L22 78"/>
   </g>
 </svg>
