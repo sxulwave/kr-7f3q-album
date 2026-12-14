@@ -1,0 +1,214 @@
+.ornament,
+.intro__window,
+.intro__crest img,
+.intro__rule img,
+.lace-edge,
+.lace-rule,
+.vow__seal img,
+.cal__arch,
+.cal::before,
+.cal::after,
+.cal__corner,
+.album__header::after,
+.memory__dialog::before,
+.memory__dialog::after {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.25));
+}
+
+.intro__window,
+.gothic__cross,
+.gothic__lancet,
+.sigil,
+.vow__seal img {
+  pointer-events: none;
+}
+
+.intro__plate:hover .intro__window,
+.intro__plate:hover .intro__crest img,
+.intro__plate:hover .intro__rule img,
+.vow:hover .lace-rule,
+.vow:hover .vow__seal img,
+.cal:hover .cal__arch,
+.cal:hover::before,
+.cal:hover::after,
+.cal:hover .cal__corner {
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.5)) brightness(1.28);
+}
+
+.gothic__cross,
+.gothic__lancet {
+  display: block;
+  opacity: 0.92;
+  animation: none;
+}
+
+.gothic__cross {
+  width: 78px;
+  height: 78px;
+}
+
+.gothic__cross img,
+.gothic__lancet {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gothic__cross--tl { top: 72px; left: 64px; }
+.gothic__cross--tr { top: 72px; right: 168px; }
+.gothic__cross--bl { bottom: 150px; left: 28px; }
+.gothic__cross--br { bottom: 210px; right: 28px; }
+
+.gothic__cross--tr img { transform: scaleX(-1); }
+.gothic__cross--bl img { transform: scaleY(-1); }
+.gothic__cross--br img { transform: scale(-1); }
+
+.gothic__lancet {
+  width: 42px;
+  height: 168px;
+  opacity: 0.8;
+}
+
+.gothic__lancet--left { left: 1.4vw; }
+.gothic__lancet--right { right: 1.4vw; transform: translateY(-50%) scaleX(-1); }
+
+.sigil {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  opacity: 0.72;
+  animation: sigilTwinkle 7.5s ease-in-out infinite;
+}
+
+.sigil--mini {
+  width: 16px;
+  height: 26px;
+  animation: none;
+  opacity: 0.62;
+}
+
+.sigil--a { left: 7vw; top: 16vh; animation-delay: -1.2s; }
+.sigil--b { right: 20vw; top: 14vh; animation-duration: 9s; animation-delay: -4s; }
+.sigil--c { left: 9vw; bottom: 34vh; }
+.sigil--d { right: 8vw; bottom: 38vh; width: 18px; height: 18px; animation-delay: -6s; animation-duration: 8.4s; }
+
+@keyframes sigilTwinkle {
+  0%, 68%, 100% { opacity: 0.45; }
+  78% { opacity: 1; }
+}
+
+.intro__crest img,
+.intro__rule img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.intro__rule--title {
+  width: min(220px, 58%);
+  margin: 12px auto 0;
+}
+
+.lace-edge {
+  height: 30px;
+  opacity: 0.9;
+  background-size: 96px 30px;
+  background-image: url("../img/ornaments/border.svg");
+}
+
+.lace-rule {
+  height: 22px;
+  max-width: 280px;
+  opacity: 0.95;
+  background-image: url("../img/ornaments/divider.svg");
+}
+
+.vow__seal img {
+  width: 22px;
+  height: 22px;
+  margin: 0 auto;
+}
+
+.album__header::after {
+  content: "";
+  display: block;
+  height: 18px;
+  margin: 8px auto 0;
+  background: url("../img/ornaments/divider.svg") center / 220px 18px no-repeat;
+  pointer-events: none;
+}
+
+.cal::before,
+.cal::after,
+.cal__corner {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: url("../img/ornaments/corner.svg") center / contain no-repeat;
+}
+
+.cal::after { transform: scaleX(-1); }
+.cal__corner--bl { transform: scaleY(-1); }
+.cal__corner--br { transform: scale(-1); }
+
+.cal__arch {
+  border: 0;
+  height: 18px;
+  top: 6px;
+  opacity: 0.95;
+  background: url("../img/ornaments/divider.svg") center / 240px 18px no-repeat;
+}
+
+.memory__dialog::before,
+.memory__dialog::after {
+  background-image: url("../img/ornaments/border.svg");
+  background-size: 72px 14px;
+  opacity: 0.85;
+}
+
+@media (max-width: 1180px) {
+  .gothic__lancet,
+  .sigil--b,
+  .sigil--d { display: none; }
+}
+
+@media (max-width: 640px) {
+  .intro__plate { padding-top: 132px; }
+  .intro__line:not(.intro__line--names) {
+    max-width: 12.5em;
+    margin-inline: auto;
+    font-size: 0.92rem;
+    letter-spacing: 0.12em;
+  }
+  .intro__window {
+    object-fit: fill;
+    object-position: center top;
+  }
+  .gothic__cross {
+    width: 34px;
+    height: 34px;
+  }
+  .gothic__cross--tl,
+  .gothic__cross--tr { top: 48px; }
+  .gothic__cross--tl { left: 42px; }
+  .gothic__cross--tr { right: 122px; }
+  .gothic__cross--bl { bottom: 210px; left: 8px; }
+  .gothic__cross--br { bottom: 196px; right: 46px; }
+  .sigil { display: none; }
+  .lace-edge {
+    height: 16px;
+    opacity: 0.8;
+    background-size: 64px 16px;
+  }
+  .cal::before,
+  .cal::after,
+  .cal__corner {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sigil { animation: none; }
+  .gothic__lancet--right { transform: translateY(-50%) scaleX(-1) !important; }
+}

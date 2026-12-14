@@ -7,9 +7,9 @@
     fog: {
       layers: 3,
       speeds: [7, 13, 20],
-      alpha: [0.11, 0.16, 0.22],
-      band: 0.36,
-      color: "rgba(78, 14, 24, 1)"
+      alpha: [0.16, 0.24, 0.32],
+      band: 0.34,
+      color: "rgba(26, 20, 22, 1)"
     },
     petal: {
       desktop: 8,
