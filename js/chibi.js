@@ -6,11 +6,23 @@
   const CHASE_DISTANCE = 120;
   const CHASE_STOP = 96;
   const IDLE_WAVE_AFTER = 5;
-  const RUN_FRAME_STRIDE = 42;
+  const MOTION = {
+    stiffness: 26,
+    damping: 9,
+    maxSpeed: RUN_SPEED,
+    arrive: 7,
+    arriveSpeed: 36,
+    leanMax: 7,
+    leanFollow: 7,
+    turn: 0.14,
+    crossfade: 0.1,
+    runStride: 28
+  };
 
-  const COLS = 6;
-  const ROW = { run: 0, jump: 1, idle: 2, act: 3 };
-  const JUMP_BAKED = [0, 18, 78, 0];
+  const COLS = 8;
+  const ROWS = 5;
+  const ROW = { run: 0, jump: 1, idle: 2, act: 3, hug: 4 };
+  const JUMP_BAKED = [0, 0, 0, 0, 0, 0];
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20.5s-6.4-4.1-8.9-7.8C1.2 10.2 1.4 7 3.6 5.6c1.8-1.2 4-.9 5.3.6L12 9.2l3.1-3c1.3-1.5 3.5-1.8 5.3-.6 2.2 1.4 2.4 4.6.5 7.1-2.5 3.7-8.9 7.8-8.9 7.8z"/></svg>';
   const BAT = '<svg viewBox="0 0 32 16" aria-hidden="true"><path fill="currentColor" d="M16 7.5C15 4.8 13.2 3 10.6 3 8.8 4.8 8.7 6.6 10.4 7.4 7.6 8.2 4.2 7.4 1.5 4.8 3.2 10 6.8 11.6 10.6 10.6 11.5 12.4 14 13.2 16 11.4 18 13.2 20.5 12.4 21.4 10.6 25.2 11.6 28.8 10 30.5 4.8 27.8 7.4 24.4 8.2 21.6 7.4 23.3 6.6 23.2 4.8 21.4 3 18.8 3 17 4.8 16 7.5z"/></svg>';
 
@@ -22,6 +34,12 @@
 
   const liftEl = root.querySelector(".chibi__lift");
   const sprite = root.querySelector(".chibi__sprite");
+  const fadeSprite = document.createElement("div");
+  fadeSprite.className = "chibi__sprite";
+  fadeSprite.setAttribute("aria-hidden", "true");
+  fadeSprite.style.opacity = "0";
+  fadeSprite.style.pointerEvents = "none";
+  sprite.after(fadeSprite);
   const shadow = root.querySelector(".chibi__shadow");
   const bubbleEl = root.querySelector(".chibi__bubble");
   const fx = root.querySelector(".chibi__fx");
@@ -65,7 +83,20 @@
   let jump = null;
   let last = 0;
   let frameKey = "";
+  let sheetUrl = "";
+  let shownRow = -1;
+  let shownCol = -1;
+  let fadeT = 0;
+  let vx = 0;
+  let vy = 0;
+  let faceGoal = -1;
+  let turnLeft = 0;
+  let squash = 1;
+  let lean = 0;
+  let runPhase = 0;
+  let hugCue = null;
   const motes = [];
+  root.style.willChange = "transform";
 
   function measure() {
     size = root.offsetWidth || size;
@@ -97,22 +128,80 @@
     return spot;
   }
 
+  function paint(el, row, col) {
+    if (!useSheet || !sheetUrl) return;
+    el.style.backgroundImage = `url("${sheetUrl}")`;
+    el.style.backgroundRepeat = "no-repeat";
+    el.style.backgroundSize = `${COLS * size}px ${ROWS * size}px`;
+    el.style.backgroundPosition = `${-col * size}px ${-row * size}px`;
+    el.style.willChange = "transform, opacity";
+  }
+
   function showFrame(row, col) {
-    const key = (useSheet ? "s" : "p") + row + ":" + col + ":" + size;
+    const key = (useSheet ? "s" : "p") + row + ":" + col + ":" + size + ":" + sheetUrl;
     if (key === frameKey) return;
+    if (shownRow >= 0 && shownRow !== row && !reduce && !hugCue) {
+      paint(fadeSprite, shownRow, shownCol);
+      fadeSprite.style.opacity = "1";
+      fadeT = MOTION.crossfade;
+    }
     frameKey = key;
+    shownRow = row;
+    shownCol = col;
     if (!useSheet) {
       const pose = row === ROW.jump
         ? "img/chibi-jump.png"
         : row === ROW.act
-          ? (col >= 3 ? "img/chibi-point.png" : "img/chibi-wave.png")
+          ? (col >= 4 ? "img/chibi-point.png" : "img/chibi-wave.png")
           : "img/chibi-idle.png";
       sprite.style.backgroundImage = `url("${pose}")`;
       sprite.style.backgroundSize = "contain";
       sprite.style.backgroundPosition = "center bottom";
       return;
     }
-    sprite.style.backgroundPosition = `${-col * size}px ${-row * size}px`;
+    paint(sprite, row, col);
+  }
+
+  function requestFace(dir) {
+    if (dir !== 1 && dir !== -1) return;
+    if (dir === faceGoal) return;
+    faceGoal = dir;
+    if (reduce || face === dir) {
+      face = dir;
+      turnLeft = 0;
+      squash = 1;
+      return;
+    }
+    turnLeft = MOTION.turn;
+  }
+
+  function stepTurn(dt) {
+    if (turnLeft <= 0) {
+      face = faceGoal;
+      squash = 1;
+      return;
+    }
+    turnLeft = Math.max(0, turnLeft - dt);
+    const p = 1 - turnLeft / MOTION.turn;
+    if (p >= 0.5) face = faceGoal;
+    squash = p < 0.5 ? Math.max(0.08, 1 - p * 2) : Math.max(0.08, (p - 0.5) * 2);
+  }
+
+  function stepLean(dt) {
+    const target = state === "run"
+      ? Math.max(-MOTION.leanMax, Math.min(MOTION.leanMax, (vx / MOTION.maxSpeed) * MOTION.leanMax))
+      : 0;
+    lean += (target - lean) * Math.min(1, dt * MOTION.leanFollow);
+  }
+
+  function coast(dt) {
+    const k = Math.exp(-10 * dt);
+    vx *= k;
+    vy *= k;
+    if (Math.hypot(vx, vy) < 6) {
+      vx = 0;
+      vy = 0;
+    }
   }
 
   function beginJump(dest, kind) {
@@ -129,7 +218,9 @@
       burstA: false,
       burstB: false
     };
-    if (Math.abs(spot.x - x) > 8) face = spot.x > x ? 1 : -1;
+    if (Math.abs(spot.x - x) > 8) requestFace(spot.x > x ? 1 : -1);
+    vx = 0;
+    vy = 0;
     state = "jump";
     animT = 0;
   }
@@ -159,19 +250,24 @@
 
   function moveToward(tx, ty, dt) {
     const goal = clampGoal(tx, ty);
-    const dx = goal.x - x;
-    const dy = goal.y - y;
-    const dist = Math.hypot(dx, dy);
-    if (dist < 2.5) {
+    vx += ((goal.x - x) * MOTION.stiffness - vx * MOTION.damping) * dt;
+    vy += ((goal.y - y) * MOTION.stiffness - vy * MOTION.damping) * dt;
+    const speed = Math.hypot(vx, vy);
+    if (speed > MOTION.maxSpeed) {
+      vx = (vx / speed) * MOTION.maxSpeed;
+      vy = (vy / speed) * MOTION.maxSpeed;
+    }
+    x += vx * dt;
+    y += vy * dt;
+    const dist = Math.hypot(goal.x - x, goal.y - y);
+    if (Math.abs(goal.x - x) > 12) requestFace(goal.x > x ? 1 : -1);
+    if (dist < MOTION.arrive && speed < MOTION.arriveSpeed) {
       x = goal.x;
       y = goal.y;
+      vx *= 0.15;
+      vy *= 0.15;
       return true;
     }
-    const step = Math.min(dist, RUN_SPEED * dt);
-    x += (dx / dist) * step;
-    y += (dy / dist) * step;
-    if (Math.abs(dx) > 4) face = dx > 0 ? 1 : -1;
-    runTravel += step;
     return false;
   }
 
@@ -212,7 +308,7 @@
       y = spot.y;
       if (state !== "point") animT = 0;
       state = "point";
-      face = (gaze.x + (gaze.w || 0) * 0.5) > x + size * 0.5 ? 1 : -1;
+      requestFace((gaze.x + (gaze.w || 0) * 0.5) > x + size * 0.5 ? 1 : -1);
       return;
     }
 
@@ -295,12 +391,11 @@
     x = jump.fromX + (jump.toX - jump.fromX) * ease;
     y = jump.fromY + (jump.toY - jump.fromY) * ease;
     const arc = Math.sin(p * Math.PI) * jump.height;
-    const frame = p < 0.16 ? 0 : p < 0.34 ? 1 : p < 0.78 ? 2 : 3;
+    const frame = p < 0.12 ? 0 : p < 0.22 ? 1 : p < 0.4 ? 2 : p < 0.62 ? 3 : p < 0.82 ? 4 : 5;
     liftY = JUMP_BAKED[frame] * (size / 512) - arc;
-    if (frame === 0) { wantSX = 1.06; wantSY = 0.92; }
-    else if (frame === 1) { wantSX = 0.94; wantSY = 1.08; }
-    else if (frame === 3) { wantSX = 1.08; wantSY = 0.9; }
-    else { wantSX = 1; wantSY = 0.98; }
+    if (frame === 0 || frame === 5) { wantSX = 1.04; wantSY = 0.94; }
+    else if (frame === 1) { wantSX = 0.97; wantSY = 1.05; }
+    else { wantSX = 1; wantSY = 1; }
     front = false;
     showFrame(ROW.jump, frame);
     if (!jump.burstA && p > 0.22) {
@@ -332,7 +427,7 @@
     if (swaying > 0) {
       const elapsed = 0.9 - swaying;
       swaying -= dt;
-      const seq = [0, 3, 1, 3, 0];
+      const seq = [0, 3, 4, 5, 0];
       showFrame(ROW.idle, seq[Math.min(seq.length - 1, Math.floor(elapsed / 0.18))]);
       return;
     }
@@ -365,25 +460,27 @@
     if (state === "jump") return;
     if (state === "run") {
       front = false;
-      showFrame(ROW.run, Math.floor(runTravel / RUN_FRAME_STRIDE) % 6);
+      runPhase += (Math.hypot(vx, vy) * dt) / MOTION.runStride;
+      showFrame(ROW.run, Math.floor(runPhase) % 8);
       return;
     }
     if (state === "point") {
       front = true;
       animT += dt;
-      showFrame(ROW.act, 3 + (Math.floor(animT / 0.34) % 2));
+      showFrame(ROW.act, 4 + (Math.floor(animT / 0.28) % 3));
       return;
     }
     if (state === "wave") {
       front = true;
       animT += dt;
-      const seq = [0, 1, 2, 1, 2, 1, 2];
+      const seq = [0, 1, 2, 3, 2, 1];
       showFrame(ROW.act, seq[Math.floor(animT / 0.2) % seq.length]);
       return;
     }
     front = false;
-    if (state === "idle") face = (x + size * 0.5) < window.innerWidth * 0.5 ? 1 : -1;
-    if (state === "perch") face = 1;
+    if (state === "idle") requestFace((x + size * 0.5) < window.innerWidth * 0.5 ? 1 : -1);
+    if (state === "perch") requestFace(1);
+    if (state !== "run") coast(dt);
     playIdle(dt);
   }
 
@@ -432,8 +529,11 @@
   function apply() {
     root.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     liftEl.style.transform = `translate3d(0, ${liftY}px, 0)`;
-    const mirror = front ? 1 : face;
-    sprite.style.transform = `scale(${mirror * sx}, ${sy})`;
+    const scene = !!(hugCue && hugCue.anim);
+    const mirror = scene && hugCue.anim === "hug" ? (hugCue.mirror || 1) : (front ? 1 : face);
+    const turnScale = scene || front ? 1 : squash;
+    const rot = scene || front ? 0 : lean;
+    sprite.style.transform = `rotate(${rot}deg) scale(${mirror * sx * turnScale}, ${sy})`;
     const air = jump ? Math.sin(Math.min(1, jump.t) * Math.PI) : 0;
     const scale = 1 - air * 0.36;
     shadow.style.opacity = String(0.9 - air * 0.55);
@@ -449,22 +549,61 @@
     root.classList.toggle("is-front", !memory.hidden);
 
     if (reduce) {
+      if (hugCue && !open) {
+        x = hugCue.x;
+        y = hugCue.y;
+        front = false;
+        showFrame(hugCue.anim === "hug" ? ROW.hug : ROW.idle, hugCue.anim === "hug" ? (hugCue.frame || 0) : 0);
+        apply();
+        requestAnimationFrame(tick);
+        return;
+      }
       const spot = open ? perchPoint() : gaze ? gazeSpot() : homePos();
       x = spot.x;
       y = spot.y;
-      face = open ? 1 : gaze ? ((gaze.x + (gaze.w || 0) * 0.5) > x + size * 0.5 ? 1 : -1) : -1;
+      requestFace(open ? 1 : gaze ? ((gaze.x + (gaze.w || 0) * 0.5) > x + size * 0.5 ? 1 : -1) : -1);
       liftY = 0;
       sx = 1;
       sy = 1;
       stepBubble(dt);
       front = !open && (gaze || ((greet && pageT < 3.6) || showingSpecial));
-      showFrame(front ? ROW.act : ROW.idle, front ? (gaze ? 3 : 1) : 0);
+      showFrame(front ? ROW.act : ROW.idle, front ? (gaze ? 5 : 2) : 0);
       apply();
       requestAnimationFrame(tick);
       return;
     }
 
-    if (open) {
+    if (hugCue && !open) {
+      errand = null;
+      chasing = false;
+      gaze = null;
+      jump = null;
+      if (hugCue.lock) {
+        x += (hugCue.x - x) * Math.min(1, dt * 16);
+        y += (hugCue.y - y) * Math.min(1, dt * 16);
+        vx = 0;
+        vy = 0;
+      } else {
+        moveToward(hugCue.x, hugCue.y, dt);
+      }
+      if (hugCue.anim !== "hug" && typeof hugCue.face === "number") {
+        face = hugCue.face;
+        faceGoal = face;
+        turnLeft = 0;
+        squash = 1;
+      }
+      if (hugCue.anim === "hug") {
+        state = "hug";
+        front = false;
+        showFrame(ROW.hug, hugCue.frame || 0);
+      } else {
+        state = "idle";
+        front = false;
+        showFrame(ROW.idle, 0);
+        coast(dt);
+      }
+    } else if (open) {
+      hugCue = null;
       errand = null;
       chasing = false;
       if (jump && jump.kind === "cheer") {
@@ -473,7 +612,7 @@
         const spot = perchPoint();
         x += (spot.x - x) * Math.min(1, dt * 10);
         y += (spot.y - y) * Math.min(1, dt * 10);
-        face = 1;
+        requestFace(1);
       } else if (!jump || jump.kind !== "perch") {
         beginJump(perchPoint(), "perch");
       } else {
@@ -497,8 +636,25 @@
       chooseFree(dt);
     }
 
-    if (jump) stepJump(dt);
-    stepAnim(dt);
+    if (!hugCue && jump) stepJump(dt);
+    if (!hugCue) stepAnim(dt);
+    else {
+      wantSX = 1;
+      wantSY = 1;
+      sx += (wantSX - sx) * Math.min(1, dt * 14);
+      sy += (wantSY - sy) * Math.min(1, dt * 14);
+    }
+    stepTurn(dt);
+    stepLean(dt);
+    if (hugCue) {
+      lean = 0;
+      fadeT = 0;
+      fadeSprite.style.opacity = "0";
+    }
+    if (fadeT > 0) {
+      fadeT = Math.max(0, fadeT - dt);
+      fadeSprite.style.opacity = String(fadeT / MOTION.crossfade);
+    }
     stepMotes(dt);
     stepBubble(dt);
     apply();
@@ -577,6 +733,19 @@
     };
   });
 
+  window.addEventListener("kuromi:hug", (event) => {
+    if (memoryOpen()) {
+      hugCue = null;
+      return;
+    }
+    hugCue = event.detail || null;
+    if (hugCue) {
+      cancelGreet();
+      chasing = false;
+      errand = null;
+    }
+  });
+
   window.addEventListener("jar:done", () => {
     if (!gaze) return;
     gaze = null;
@@ -586,19 +755,38 @@
   reduceQuery.addEventListener("change", () => { reduce = reduceQuery.matches; });
   phoneQuery.addEventListener("change", () => { phone = phoneQuery.matches; });
 
-  const probe = new Image();
-  probe.onerror = () => {
-    useSheet = false;
-    frameKey = "";
-  };
-  probe.src = "img/chibi/sprites.png";
+  function sheetForScreen() {
+    const sharp = (window.devicePixelRatio || 1) >= 1.5;
+    return sharp ? "img/chibi/sprites@2x.webp" : "img/chibi/sprites@1x.webp";
+  }
+
+  function preload(url) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(url);
+      img.onerror = () => reject(new Error(url));
+      img.src = url;
+    });
+  }
 
   measure();
   const spot = homePos();
   x = spot.x;
   y = spot.y;
-  showFrame(ROW.act, 0);
+  faceGoal = face;
   apply();
-  root.classList.add("is-ready");
-  requestAnimationFrame(tick);
+
+  preload(sheetForScreen()).catch(() => preload("img/chibi/sprites-hd.png")).then((url) => {
+    sheetUrl = url;
+    showFrame(ROW.act, 0);
+    apply();
+    root.classList.add("is-ready");
+    requestAnimationFrame(tick);
+  }).catch(() => {
+    useSheet = false;
+    frameKey = "";
+    showFrame(ROW.act, 0);
+    root.classList.add("is-ready");
+    requestAnimationFrame(tick);
+  });
 })();

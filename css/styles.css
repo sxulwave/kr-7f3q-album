@@ -982,9 +982,9 @@ body.is-locked {
 }
 
 .chibi__sprite {
-  background-image: url("../img/chibi/sprites.png");
+  background-image: none;
   background-repeat: no-repeat;
-  background-size: calc(var(--chibi-size) * 6) calc(var(--chibi-size) * 4);
+  background-size: calc(var(--chibi-size) * 8) calc(var(--chibi-size) * 5);
   filter:
     drop-shadow(0 0 1px rgba(230, 228, 240, 0.4))
     drop-shadow(0 0 6px rgba(176, 168, 198, 0.24));
