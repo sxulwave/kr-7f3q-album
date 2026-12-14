@@ -12,7 +12,7 @@
 .album__header::after,
 .memory__dialog::before,
 .memory__dialog::after {
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.25));
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
 }
 
 .intro__window,
@@ -42,13 +42,18 @@
 
 .gothic__cross {
   position: fixed;
-  z-index: 5;
+  z-index: 1;
   display: block;
-  width: 108px;
-  height: 108px;
+  width: 210px;
+  height: 210px;
   opacity: 0.92;
-  animation: none;
+  animation: thornCorner 1.4s ease both;
 }
+
+.gothic__cross--tl { animation-name: thornTL; }
+.gothic__cross--tr { animation-name: thornTR; }
+.gothic__cross--bl { animation-name: thornBL; }
+.gothic__cross--br { animation-name: thornBR; }
 
 .gothic__cross img {
   display: block;
@@ -69,21 +74,31 @@
 
 .sigil {
   position: absolute;
-  z-index: 2;
-  width: 20px;
-  height: 20px;
-  opacity: 0.72;
-  animation: sigilTwinkle 7.5s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
 }
 
-.sigil--mini { width: 15px; height: 24px; animation: none; opacity: 0.62; }
+.sigil--mark {
+  width: 128px;
+  height: 190px;
+  opacity: 0.08;
+  animation: none;
+}
 
-.sigil--1 { left: 48px; top: 24%; animation-delay: -1s; }
-.sigil--2 { right: 48px; top: 24%; animation-delay: -3.2s; }
-.sigil--3 { left: 48px; top: 44%; width: 15px; height: 24px; animation: none; }
-.sigil--4 { right: 48px; top: 44%; width: 15px; height: 24px; animation: none; }
-.sigil--5 { left: 48px; top: 64%; animation-delay: -5s; animation-duration: 8.2s; }
-.sigil--6 { right: 48px; top: 64%; animation-delay: -2.4s; animation-duration: 9s; }
+.sigil--m1 { left: 16px; top: 36%; }
+.sigil--m2 { right: 20px; top: 50%; width: 112px; height: 164px; opacity: 0.07; }
+
+.sigil--star {
+  width: 22px;
+  height: 22px;
+  opacity: 0.55;
+  animation: sigilTwinkle 8s ease-in-out infinite;
+}
+
+.sigil--s1 { left: 46px; top: 72%; animation-delay: -1.4s; }
+.sigil--s2 { right: 54px; top: 34%; animation-delay: -3.6s; animation-duration: 9.2s; }
+.sigil--s3 { left: 72px; top: 48%; width: 16px; height: 16px; animation-delay: -5s; }
+.sigil--s4 { right: 40px; top: 70%; animation-delay: -2s; animation-duration: 7.4s; }
 
 .fx-candle[data-slot="1"] { left: 132px; top: 156px; }
 .fx-candle[data-slot="2"] { right: 154px; top: 188px; }
@@ -104,14 +119,31 @@
   height: auto;
 }
 
+.intro { width: min(74vw, 1420px); }
+
 .intro__plate {
-  aspect-ratio: 680 / 620;
-  padding-top: 34%;
+  aspect-ratio: 1100 / 640;
+  align-content: start;
+  padding: 28% 14% 5%;
+}
+
+.intro__window {
+  animation: fadeIn 1.2s ease forwards, thornDown 1.4s ease both;
+}
+
+.intro__crest,
+.intro__rule {
+  width: min(460px, 62%);
+}
+
+.intro__crest img,
+.intro__rule img {
+  animation: thornAcross 1.3s ease both;
 }
 
 @media (max-height: 860px) and (min-width: 641px) {
-  #intro { padding: 10px 4vw 12px; }
-  .intro { width: min(880px, 92vw, calc((100svh - 22px) * 680 / 620)); }
+  #intro { padding: 8px 3vw 8px; }
+  .intro { width: min(74vw, 1420px, calc((100svh - 78px) * 1100 / 640)); }
   .intro__line:not(.intro__line--names) {
     font-size: clamp(0.98rem, 2.1vw, 1.48rem);
     letter-spacing: 0.12em;
@@ -123,22 +155,22 @@
 }
 
 .intro__rule--title {
-  width: min(220px, 58%);
+  width: min(460px, 62%);
   margin: 12px auto 0;
 }
 
 .lace-edge {
-  height: 30px;
+  height: 22px;
   opacity: 0.9;
-  background-size: 96px 30px;
-  background-image: url("../img/ornaments/border.svg?v=5");
+  background-size: 88px 22px;
+  background-image: url("../img/ornaments/border.svg?v=8");
 }
 
 .lace-rule {
   height: 22px;
   max-width: 280px;
   opacity: 0.95;
-  background-image: url("../img/ornaments/divider.svg?v=5");
+  background-image: url("../img/ornaments/divider.svg?v=8");
 }
 
 .vow__seal img {
@@ -152,17 +184,17 @@
   display: block;
   height: 18px;
   margin: 8px auto 0;
-  background: url("../img/ornaments/divider.svg?v=5") center / 220px 18px no-repeat;
+  background: url("../img/ornaments/divider.svg?v=8") center / 280px 22px no-repeat;
   pointer-events: none;
 }
 
 .cal::before,
 .cal::after,
 .cal__corner {
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
   border: 0;
-  background: url("../img/ornaments/corner.svg?v=5") center / contain no-repeat;
+  background: url("../img/ornaments/corner.svg?v=8") center / contain no-repeat;
 }
 
 .cal::after { transform: scaleX(-1); }
@@ -174,29 +206,38 @@
   height: 18px;
   top: 6px;
   opacity: 0.95;
-  background: url("../img/ornaments/divider.svg?v=5") center / 240px 18px no-repeat;
+  background: url("../img/ornaments/divider.svg?v=8") center / 280px 20px no-repeat;
 }
 
 .memory__dialog::before,
 .memory__dialog::after {
-  background-image: url("../img/ornaments/border.svg?v=5");
+  background-image: url("../img/ornaments/border.svg?v=8");
   background-size: 72px 14px;
   opacity: 0.85;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
   .sigil { display: none; }
 }
 
 @media (max-width: 640px) {
   #intro { padding: 8px 0 10px; }
+  .intro { width: min(92vw, 420px); }
   .intro__plate {
-    aspect-ratio: 680 / 620;
+    aspect-ratio: auto;
     min-height: 0;
     align-content: start;
-    padding: 36% 6% 2%;
+    padding: 108px 8% 6px;
   }
-  .intro__crest { width: 108px; margin: 0 auto 2px; }
+  .intro__window {
+    height: 214px;
+    bottom: auto;
+    object-fit: contain;
+    object-position: top center;
+  }
+  .intro__crest,
+  .intro__rule { width: min(240px, 78%); }
+  .intro__crest { margin: 0 auto 2px; }
   .intro__line:not(.intro__line--names) {
     max-width: none;
     margin-inline: auto;
@@ -225,8 +266,8 @@
     object-position: center top;
   }
   .gothic__cross {
-    width: 60px;
-    height: 60px;
+    width: 100px;
+    height: 100px;
   }
   .gothic__cross--tl { top: 12px; left: 12px; }
   .gothic__cross--tr { top: 12px; right: 12px; }
@@ -248,7 +289,41 @@
   }
 }
 
+@keyframes thornDown {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes thornAcross {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes thornTL {
+  from { clip-path: inset(0 100% 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes thornTR {
+  from { clip-path: inset(0 0 100% 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes thornBL {
+  from { clip-path: inset(100% 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes thornBR {
+  from { clip-path: inset(100% 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .sigil { animation: none; }
+  .sigil,
+  .intro__window,
+  .intro__crest img,
+  .intro__rule img,
+  .gothic__cross { animation: none; }
   .gothic__lancet--right { transform: translateY(-50%) scaleX(-1) !important; }
 }

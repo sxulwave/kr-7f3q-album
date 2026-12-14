@@ -1,18 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 48" fill="none">
   <defs>
-    <g id="div-half" stroke="#d9d4dc" stroke-width="1.5" fill="none" stroke-linejoin="miter" stroke-linecap="butt" vector-effect="non-scaling-stroke">
-      <path d="M178 20 H6"/>
-      <path d="M6 20 L18 12 L14 20 L18 28 Z"/>
-      <path d="M64 20 L70 13 L76 20 L70 27 Z"/>
-      <path d="M108 20 C122 8 142 8 152 20"/>
-      <path d="M152 20 L146 13"/>
-      <path d="M128 20 L132 14 L136 20"/>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8e4ec"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9a96a0"/>
+    </linearGradient>
+    <g id="half" fill="url(#chrome)">
+      <path d="M248 22 Q140 14 6 24 Q142 28 250 30 Z"/>
+      <path d="M190 20 Q168 6 148 2 Q172 12 196 26 Z"/>
+      <path d="M120 22 Q98 10 78 8 Q102 16 128 28 Z"/>
+      <path d="M64 24 Q42 14 22 20 Q46 22 70 30 Z"/>
     </g>
   </defs>
-  <use href="#div-half"/>
-  <use href="#div-half" transform="translate(360 0) scale(-1 1)"/>
-  <g stroke="#d9d4dc" stroke-width="1.5" fill="none" stroke-linejoin="miter" vector-effect="non-scaling-stroke">
-    <path d="M180 3 V37 M162 20 H198"/>
-    <path d="M170 10 L190 30 M190 10 L170 30" stroke-width="1.2"/>
+  <use href="#half"/>
+  <use href="#half" transform="translate(520 0) scale(-1 1)"/>
+  <g fill="url(#chrome)">
+    <path d="M260 2 Q256 14 260 24 Q264 14 260 2 Z"/>
+    <path d="M260 24 Q256 36 260 46 Q264 36 260 24 Z"/>
+    <path d="M248 22 Q232 16 214 22 Q234 26 250 28 Z"/>
+    <path d="M272 22 Q288 16 306 22 Q286 26 270 28 Z"/>
   </g>
 </svg>

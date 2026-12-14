@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 80" fill="none">
-  <g stroke="#d9d4dc" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="butt" vector-effect="non-scaling-stroke" fill="none">
-    <path d="M24 6 L24 66"/>
-    <path d="M19 66 L24 76 L29 66"/>
-    <path d="M20 16 L24 6 L28 16"/>
-    <path d="M18 28 C8 22 8 40 18 36"/>
-    <path d="M30 28 C40 22 40 40 30 36"/>
-    <path d="M18 28 L12 22 M30 28 L36 22"/>
-    <path d="M24 44 L16 44 M24 44 L32 44"/>
-    <path d="M24 38 V50 M18 44 H30"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 72" fill="none">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#9a96a0"/>
+      <stop offset="1" stop-color="#e8e4ec"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#chrome)">
+    <path d="M24 2 C22 16 22 36 24 68 C26 36 26 16 24 2 Z"/>
+    <path d="M22 22 C12 16 4 18 1 28 C8 20 16 20 24 26 Z"/>
+    <path d="M26 22 C36 16 44 18 47 28 C40 20 32 20 24 26 Z"/>
+    <path d="M22 40 C14 46 8 58 6 66 C14 56 18 46 24 42 Z"/>
   </g>
 </svg>

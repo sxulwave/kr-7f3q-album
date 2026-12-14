@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" fill="none">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.48" stop-color="#9a96a0"/>
+      <stop offset="1" stop-color="#e8e4ec"/>
+    </linearGradient>
+    <g id="half" fill="url(#chrome)">
+      <path d="M544 40 Q470 28 360 8 Q478 36 548 50 Z"/>
+      <path d="M542 58 Q500 48 452 30 Q506 56 546 68 Z"/>
+      <path d="M500 36 Q478 16 458 2 Q484 22 506 44 Z"/>
+      <path d="M530 78 Q420 70 250 86 Q424 82 534 92 Z"/>
+      <path d="M246 78 Q170 62 92 92 Q176 78 252 96 Z"/>
+      <path d="M248 74 Q240 36 258 4 Q252 40 256 82 Z"/>
+      <path d="M242 92 Q228 140 200 186 Q236 138 254 96 Z"/>
+      <path d="M300 74 Q360 60 410 72 Q356 80 304 88 Z"/>
+      <path d="M430 96 Q390 118 408 156 Q396 116 438 100 Z"/>
+      <path d="M160 112 C100 160 62 260 50 370 C40 470 34 550 20 608 C42 546 50 466 60 368 C74 258 112 164 170 122 Z"/>
+      <path d="M88 188 Q48 156 12 140 Q54 168 94 198 Z"/>
+      <path d="M62 300 Q24 278 4 304 Q30 292 70 312 Z"/>
+      <path d="M56 440 Q22 470 6 520 Q28 466 64 448 Z"/>
+      <path d="M46 548 Q22 586 8 620 Q30 582 54 556 Z"/>
+    </g>
+  </defs>
+  <use href="#half"/>
+  <use href="#half" transform="translate(1100 0) scale(-1 1)"/>
+  <path fill="url(#chrome)" d="M550 2 Q544 80 550 176 Q556 80 550 2 Z"/>
+</svg>

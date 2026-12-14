@@ -1,18 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
-  <g stroke="#d9d4dc" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="butt" vector-effect="non-scaling-stroke" fill="none">
-    <path d="M18 22 H116"/>
-    <path d="M22 18 V116"/>
-    <path d="M102 14 L116 22 L102 30"/>
-    <path d="M14 102 L22 116 L30 102"/>
-    <path d="M22 2 V42 M2 22 H42"/>
-    <path d="M10 10 L34 34 M34 10 L10 34"/>
-    <path d="M36 36 C60 28 66 50 82 44"/>
-    <path d="M82 44 L74 38"/>
-    <path d="M36 36 C28 60 50 66 44 82"/>
-    <path d="M44 82 L38 74"/>
-    <path d="M50 50 L66 40 L58 56"/>
-    <path d="M50 50 L40 66 L56 58"/>
-    <path d="M70 22 L74 14 L78 22"/>
-    <path d="M22 70 L14 74 L22 78"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#9a96a0"/>
+      <stop offset="1" stop-color="#e8e4ec"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#chrome)">
+    <path d="M28 18 C90 10 150 20 214 12 C150 26 90 18 30 26 Z"/>
+    <path d="M18 28 C10 90 20 150 12 214 C26 150 18 90 26 30 Z"/>
+    <path d="M62 16 Q78 2 98 4 Q76 10 60 22 Z"/>
+    <path d="M16 62 Q2 78 4 98 Q10 76 22 60 Z"/>
+    <path d="M120 14 Q140 2 162 8 Q138 12 118 22 Z"/>
+    <path d="M14 120 Q2 140 8 162 Q12 138 22 118 Z"/>
+    <path d="M176 16 Q194 6 210 16 Q192 16 174 24 Z"/>
+    <path d="M16 176 Q6 194 16 210 Q16 192 24 174 Z"/>
+    <path d="M34 34 Q52 22 46 8 Q40 24 30 36 Z"/>
+    <path d="M40 40 Q62 58 48 84 Q52 58 36 44 Z"/>
   </g>
 </svg>
