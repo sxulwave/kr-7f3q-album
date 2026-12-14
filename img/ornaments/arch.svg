@@ -1,28 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 480" fill="none">
-  <g stroke="#d9d4dc" stroke-width="1.7" stroke-linejoin="miter" vector-effect="non-scaling-stroke">
-    <path d="M44 452 V168 C44 118 160 92 340 74 C520 92 636 118 636 168 V452"/>
-    <path d="M44 452 H636"/>
-    <path d="M64 438 V176 C64 132 172 108 340 92 C508 108 616 132 616 176 V438"/>
-    <path d="M64 438 H616"/>
-    <path d="M44 452 L32 464 M636 452 L648 464"/>
-    <path d="M44 232 L28 226 M636 232 L652 226"/>
-    <path d="M118 156 L96 140 M186 118 L174 98 M258 98 L252 78"/>
-    <path d="M562 156 L584 140 M494 118 L506 98 M422 98 L428 78"/>
-    <path d="M96 140 L104 132 L108 146 M174 98 L180 90 L186 104"/>
-    <path d="M584 140 L576 132 L572 146 M506 98 L500 90 L494 104"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 620" fill="none" preserveAspectRatio="xMidYMid meet">
+  <g stroke="#d9d4dc" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="butt" vector-effect="non-scaling-stroke" fill="none">
+    <path d="M46 598 L46 214 A436.11 436.11 0 0 1 634 214 L634 598 Z"/>
+    <path d="M58 586 L58 219.34 A424.11 424.11 0 0 1 622 219.34 L622 586 Z"/>
+    <path d="M108.90 166.27 L103.07 156.94 M219.79 116.89 L216.76 106.32 M460.21 116.89 L463.24 106.32 M571.10 166.27 L576.93 156.94"/>
   </g>
-  <g transform="translate(340 6)" stroke="#d9d4dc" stroke-width="1.7" fill="none" stroke-linejoin="miter" vector-effect="non-scaling-stroke">
-    <path d="M0 0 L4 12 L0 9 L-4 12 Z"/>
-    <path d="M-12 14 C-14 4 -4 4 0 12 C4 4 14 4 12 14"/>
-    <path d="M-8 6 L-12 2 L-6 4 M8 6 L12 2 L6 4"/>
-    <path d="M0 12 V70"/>
-    <path d="M-3 20 V62 M3 20 V62"/>
-    <path d="M-3 62 L0 74 L3 62"/>
-    <path d="M0 36 H-58 M0 36 H58"/>
-    <path d="M-58 36 L-72 36 M-65 24 V48 M-72 28 L-58 44 M-58 28 L-72 44"/>
-    <path d="M58 36 L72 36 M65 24 V48 M72 28 L58 44 M58 28 L72 44"/>
-    <path d="M-16 28 C-34 26 -38 42 -24 48 C-36 54 -28 66 -12 60"/>
-    <path d="M16 28 C34 26 38 42 24 48 C36 54 28 66 12 60"/>
-    <path d="M-22 36 H-10 M-16 30 V42 M22 36 H10 M16 30 V42"/>
+  <defs>
+    <g id="sigil-half" stroke="#d9d4dc" stroke-width="1.6" fill="none" stroke-linejoin="miter" stroke-linecap="butt" vector-effect="non-scaling-stroke">
+      <path d="M335 46 L340 100"/>
+      <path d="M334 50 C308 44 290 26 276 12"/>
+      <path d="M276 12 L284 20"/>
+      <path d="M276 12 L268 20"/>
+      <path d="M330 58 C310 52 300 38 308 28"/>
+      <path d="M328 30 L316 16 L324 32"/>
+      <path d="M338 60 H258"/>
+      <path d="M232 60 H264 M248 46 V74 M238 50 L258 70 M258 50 L238 70"/>
+    </g>
+  </defs>
+  <use href="#sigil-half"/>
+  <use href="#sigil-half" transform="translate(680 0) scale(-1 1)"/>
+  <g stroke="#d9d4dc" stroke-width="1.6" fill="none" stroke-linejoin="miter" vector-effect="non-scaling-stroke">
+    <path d="M340 10 L340 28"/>
+    <path d="M333 20 L340 8 L347 20"/>
+    <path d="M340 34 L340 90"/>
   </g>
 </svg>

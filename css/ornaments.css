@@ -35,62 +35,62 @@
   filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.5)) brightness(1.28);
 }
 
-.gothic__cross,
-.gothic__lancet {
+.intro__window {
+  object-fit: contain;
+  object-position: center top;
+}
+
+.gothic__cross {
+  position: fixed;
+  z-index: 5;
   display: block;
+  width: 108px;
+  height: 108px;
   opacity: 0.92;
   animation: none;
 }
 
-.gothic__cross {
-  width: 78px;
-  height: 78px;
-}
-
-.gothic__cross img,
-.gothic__lancet {
+.gothic__cross img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.gothic__cross--tl { top: 72px; left: 64px; }
-.gothic__cross--tr { top: 72px; right: 168px; }
-.gothic__cross--bl { bottom: 150px; left: 28px; }
-.gothic__cross--br { bottom: 210px; right: 28px; }
+.gothic__cross--tl { top: 12px; left: 12px; right: auto; bottom: auto; }
+.gothic__cross--tr { top: 12px; right: 12px; left: auto; bottom: auto; }
+.gothic__cross--bl { bottom: 12px; left: 12px; top: auto; right: auto; }
+.gothic__cross--br { bottom: 12px; right: 12px; top: auto; left: auto; }
 
-.gothic__cross--tr img { transform: scaleX(-1); }
-.gothic__cross--bl img { transform: scaleY(-1); }
-.gothic__cross--br img { transform: scale(-1); }
+.gothic__cross--tr img { transform: scale(-1, 1); }
+.gothic__cross--bl img { transform: scale(1, -1); }
+.gothic__cross--br img { transform: scale(-1, -1); }
 
-.gothic__lancet {
-  width: 42px;
-  height: 168px;
-  opacity: 0.8;
-}
-
-.gothic__lancet--left { left: 1.4vw; }
-.gothic__lancet--right { right: 1.4vw; transform: translateY(-50%) scaleX(-1); }
+.gothic__lancet { display: none; }
 
 .sigil {
   position: absolute;
-  width: 22px;
-  height: 22px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
   opacity: 0.72;
   animation: sigilTwinkle 7.5s ease-in-out infinite;
 }
 
-.sigil--mini {
-  width: 16px;
-  height: 26px;
-  animation: none;
-  opacity: 0.62;
-}
+.sigil--mini { width: 15px; height: 24px; animation: none; opacity: 0.62; }
 
-.sigil--a { left: 7vw; top: 16vh; animation-delay: -1.2s; }
-.sigil--b { right: 20vw; top: 14vh; animation-duration: 9s; animation-delay: -4s; }
-.sigil--c { left: 9vw; bottom: 34vh; }
-.sigil--d { right: 8vw; bottom: 38vh; width: 18px; height: 18px; animation-delay: -6s; animation-duration: 8.4s; }
+.sigil--1 { left: 48px; top: 24%; animation-delay: -1s; }
+.sigil--2 { right: 48px; top: 24%; animation-delay: -3.2s; }
+.sigil--3 { left: 48px; top: 44%; width: 15px; height: 24px; animation: none; }
+.sigil--4 { right: 48px; top: 44%; width: 15px; height: 24px; animation: none; }
+.sigil--5 { left: 48px; top: 64%; animation-delay: -5s; animation-duration: 8.2s; }
+.sigil--6 { right: 48px; top: 64%; animation-delay: -2.4s; animation-duration: 9s; }
+
+.fx-candle[data-slot="1"] { left: 132px; top: 156px; }
+.fx-candle[data-slot="2"] { right: 154px; top: 188px; }
+.fx-candle[data-slot="3"] { left: 132px; bottom: 156px; }
+.fx-candle[data-slot="4"] { right: 132px; bottom: 168px; }
+
+.jar { right: 148px; }
 
 @keyframes sigilTwinkle {
   0%, 68%, 100% { opacity: 0.45; }
@@ -102,6 +102,24 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.intro__plate {
+  aspect-ratio: 680 / 620;
+  padding-top: 34%;
+}
+
+@media (max-height: 860px) and (min-width: 641px) {
+  #intro { padding: 10px 4vw 12px; }
+  .intro { width: min(880px, 92vw, calc((100svh - 22px) * 680 / 620)); }
+  .intro__line:not(.intro__line--names) {
+    font-size: clamp(0.98rem, 2.1vw, 1.48rem);
+    letter-spacing: 0.12em;
+  }
+  .intro__line--names {
+    font-size: clamp(1.12rem, 2.6vw, 1.9rem);
+    letter-spacing: 0.06em;
+  }
 }
 
 .intro__rule--title {
@@ -144,7 +162,7 @@
   width: 32px;
   height: 32px;
   border: 0;
-  background: url("../img/ornaments/corner.svg") center / contain no-repeat;
+  background: url("../img/ornaments/corner.svg?v=3") center / contain no-repeat;
 }
 
 .cal::after { transform: scaleX(-1); }
@@ -166,35 +184,57 @@
   opacity: 0.85;
 }
 
-@media (max-width: 1180px) {
-  .gothic__lancet,
-  .sigil--b,
-  .sigil--d { display: none; }
+@media (max-width: 1100px) {
+  .sigil { display: none; }
 }
 
 @media (max-width: 640px) {
-  .intro__plate { padding-top: 132px; }
+  #intro { padding: 8px 0 10px; }
+  .intro__plate {
+    aspect-ratio: 680 / 620;
+    min-height: 0;
+    align-content: start;
+    padding: 36% 6% 2%;
+  }
+  .intro__crest { width: 108px; margin: 0 auto 2px; }
   .intro__line:not(.intro__line--names) {
-    max-width: 12.5em;
+    max-width: none;
     margin-inline: auto;
-    font-size: 0.92rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+  }
+  .intro__line--names {
+    margin-top: 4px;
+    font-size: 0.76rem;
+    letter-spacing: 0.025em;
+  }
+  .intro__rule { margin-top: 6px; }
+  .intro__rule--title { margin-top: 4px; }
+  .intro__plate > .intro__rule:last-child { display: none; }
+  .together { margin-top: 2px; }
+  .together__label {
+    margin-bottom: 2px;
+    font-size: 0.52rem;
     letter-spacing: 0.12em;
   }
+  .together__row { gap: 2px 10px; }
+  .digit { width: 1.15rem; height: 1.5rem; }
+  .together__word { font-size: 0.68rem; }
   .intro__window {
-    object-fit: fill;
+    object-fit: contain;
     object-position: center top;
   }
   .gothic__cross {
-    width: 34px;
-    height: 34px;
+    width: 60px;
+    height: 60px;
   }
-  .gothic__cross--tl,
-  .gothic__cross--tr { top: 48px; }
-  .gothic__cross--tl { left: 42px; }
-  .gothic__cross--tr { right: 122px; }
-  .gothic__cross--bl { bottom: 210px; left: 8px; }
-  .gothic__cross--br { bottom: 196px; right: 46px; }
-  .sigil { display: none; }
+  .gothic__cross--tl { top: 12px; left: 12px; }
+  .gothic__cross--tr { top: 12px; right: 12px; }
+  .gothic__cross--bl { bottom: 12px; left: 12px; }
+  .gothic__cross--br { bottom: 12px; right: 12px; }
+  .fx-candle[data-slot="1"] { left: 16px; top: 86px; }
+  .fx-candle[data-slot="2"] { right: 16px; top: auto; bottom: 136px; }
+  .jar { right: 84px; }
   .lace-edge {
     height: 16px;
     opacity: 0.8;
