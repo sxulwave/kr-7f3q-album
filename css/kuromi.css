@@ -1,0 +1,126 @@
+.kuromi {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 47;
+  width: 156px;
+  height: 156px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.kuromi[hidden],
+.kuromi-mark[hidden] {
+  display: none !important;
+}
+
+.kuromi__smoke,
+.kuromi__sprite {
+  position: absolute;
+  inset: 0;
+}
+
+.kuromi__puff {
+  position: absolute;
+  width: 54%;
+  height: 54%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 160, 224, 0.9) 0%, rgba(96, 48, 140, 0.35) 58%, transparent 72%);
+  filter: blur(2px);
+  opacity: 0;
+}
+
+.kuromi__puff:nth-child(1) { left: 8%; top: 18%; }
+.kuromi__puff:nth-child(2) { left: 38%; top: 4%; }
+.kuromi__puff:nth-child(3) { left: 58%; top: 22%; }
+.kuromi__puff:nth-child(4) { left: 4%; top: 48%; }
+.kuromi__puff:nth-child(5) { left: 42%; top: 46%; }
+.kuromi__puff:nth-child(6) { left: 24%; top: 30%; }
+
+.kuromi__sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: 50% 92%;
+  opacity: 0;
+  filter:
+    drop-shadow(0 0 1px rgba(230, 228, 240, 0.4))
+    drop-shadow(0 0 6px rgba(176, 168, 198, 0.24));
+}
+
+.kuromi__bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 102%;
+  width: max-content;
+  max-width: 168px;
+  margin: 0;
+  padding: 7px 11px 8px;
+  border: 1px solid rgba(186, 150, 210, 0.72);
+  background: rgba(8, 8, 10, 0.94);
+  color: #f4f6f8;
+  font-family: var(--text);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+.kuromi-bits {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kuromi-bit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #f7f8fa;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.kuromi-bit--skull {
+  width: 16px;
+  height: 16px;
+}
+
+.kuromi-bit--skull svg,
+.kuromi-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kuromi-mark {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 26;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border: 1px solid rgba(213, 218, 226, 0.45);
+  border-radius: 50%;
+  background: rgba(8, 8, 10, 0.82);
+  color: #f4f6f8;
+  cursor: pointer;
+}
+
+.kuromi-mark:hover,
+.kuromi-mark:focus-visible {
+  border-color: rgba(231, 160, 196, 0.8);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kuromi__puff,
+  .kuromi-bit { display: none; }
+}
