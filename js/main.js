@@ -21,7 +21,6 @@
   const todayBtn = document.querySelector("[data-cal-today]");
   const calStatus = document.querySelector("[data-cal-status]");
   const cal = document.getElementById("calendar-root");
-  const canvas = document.getElementById("pollen");
   const memoryRoot = document.getElementById("memory");
   const memoryDate = memoryRoot.querySelector("[data-memory-date]");
   const memoryTitle = memoryRoot.querySelector("#memory-title");
@@ -574,52 +573,4 @@
     if (memoryRoot.hidden) return;
     if (event.key === "Escape") closeMemory();
   });
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion || !canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  const particles = [];
-  let width = 0;
-  let height = 0;
-
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  }
-
-  function spawn(count) {
-    for (let i = 0; i < count; i += 1) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 1.4 + 0.3,
-        s: Math.random() * 0.18 + 0.04,
-        drift: Math.random() * 0.25 - 0.12,
-        a: Math.random() * 0.35 + 0.08
-      });
-    }
-  }
-
-  function tick() {
-    ctx.clearRect(0, 0, width, height);
-    particles.forEach((p) => {
-      p.y -= p.s;
-      p.x += Math.sin(p.y * 0.01) * p.drift;
-      if (p.y < -4) {
-        p.y = height + 4;
-        p.x = Math.random() * width;
-      }
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(206, 212, 220, ${p.a})`;
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    requestAnimationFrame(tick);
-  }
-
-  resize();
-  spawn(Math.min(90, Math.floor(window.innerWidth / 14)));
-  window.addEventListener("resize", resize, { passive: true });
-  requestAnimationFrame(tick);
 })();
