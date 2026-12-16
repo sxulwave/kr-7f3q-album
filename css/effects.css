@@ -269,11 +269,9 @@ html[data-night="midnight"] .fx-candle:not(.is-out) .fx-candle__glow {
   margin: 0;
   max-width: 100%;
   padding: 0;
-  background: #f4efe8;
+  background: transparent;
   color: #3a2c30;
-  box-shadow:
-    inset 0 0 0 1px rgba(110, 36, 48, 0.28),
-    0 10px 18px rgba(0, 0, 0, 0.28);
+  box-shadow: none;
   transform: rotate(var(--tilt));
   transform-style: preserve-3d;
   perspective: 1000px;
@@ -289,6 +287,7 @@ html[data-night="midnight"] .fx-candle:not(.is-out) .fx-candle__glow {
 .polaroid__flip {
   position: relative;
   transform: rotateY(0deg);
+  transform-origin: 50% 50%;
   transform-style: preserve-3d;
   transition: transform 700ms ease;
 }
@@ -302,10 +301,18 @@ html[data-night="midnight"] .fx-candle:not(.is-out) .fx-candle__glow {
   -webkit-backface-visibility: hidden;
 }
 
+.polaroid__face--front,
+.polaroid__face--back {
+  background: #f4efe8;
+  box-shadow:
+    inset 0 0 0 1px rgba(110, 36, 48, 0.28),
+    0 10px 18px rgba(0, 0, 0, 0.28);
+  transition: box-shadow var(--fx-lift) ease;
+}
+
 .polaroid__face--front {
   position: relative;
   padding: 10px 10px 48px;
-  background: #f4efe8;
   transform: rotateY(0deg);
 }
 
@@ -409,6 +416,12 @@ html[data-night="midnight"] .fx-candle:not(.is-out) .fx-candle__glow {
 .polaroid.is-held {
   z-index: 1;
   transform: rotate(0deg) translateY(calc(var(--fx-up, 7px) * -1));
+}
+
+.polaroid:active .polaroid__face--front,
+.polaroid:active .polaroid__face--back,
+.polaroid.is-held .polaroid__face--front,
+.polaroid.is-held .polaroid__face--back {
   box-shadow:
     inset 0 0 0 1px rgba(110, 36, 48, 0.28),
     0 18px 28px rgba(0, 0, 0, 0.48);
@@ -418,6 +431,10 @@ html[data-night="midnight"] .fx-candle:not(.is-out) .fx-candle__glow {
   .polaroid:hover {
     z-index: 1;
     transform: rotate(0deg) translateY(calc(var(--fx-up, 7px) * -1));
+  }
+
+  .polaroid:hover .polaroid__face--front,
+  .polaroid:hover .polaroid__face--back {
     box-shadow:
       inset 0 0 0 1px rgba(110, 36, 48, 0.28),
       0 18px 28px rgba(0, 0, 0, 0.48);
