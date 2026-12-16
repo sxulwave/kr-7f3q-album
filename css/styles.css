@@ -1446,3 +1446,15 @@ body.is-locked {
 @media (max-width: 640px) {
   .intro__rule-cross { display: none; }
 }
+
+@media (max-width: 640px) {
+  .intro__plate {
+    padding-left: 46px;
+    padding-right: 46px;
+  }
+
+  .intro__line:not(.intro__line--names) {
+    font-size: 0.86rem;
+    letter-spacing: 0.08em;
+  }
+}
