@@ -1442,3 +1442,7 @@ body.is-locked {
   .digit.is-flip .digit__num,
   .together__heart { animation: none; }
 }
+
+@media (max-width: 640px) {
+  .intro__rule-cross { display: none; }
+}
