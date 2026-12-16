@@ -6,14 +6,14 @@
     phoneWidth: 640,
     fog: {
       layers: 3,
-      speeds: [7, 13, 20],
-      alpha: [0.16, 0.24, 0.32],
+      speeds: [4, 8, 12],
+      alpha: [0.035, 0.05, 0.065],
       band: 0.34,
-      color: "rgba(22, 20, 21, 1)"
+      color: "rgba(150, 150, 150, 1)"
     },
     petal: {
-      desktop: 8,
-      phone: 3,
+      desktop: 5,
+      phone: 2,
       fall: [12, 26],
       sway: 16,
       spin: 0.4,
@@ -231,6 +231,7 @@
     ctx.translate(mote.x, mote.y);
     ctx.rotate(mote.rot);
     ctx.scale(mote.size, mote.size * 1.35);
+    ctx.globalAlpha = 0.5;
     ctx.fillStyle = FX.colors.petal;
     ctx.strokeStyle = FX.colors.petalEdge;
     ctx.lineWidth = 0.12;

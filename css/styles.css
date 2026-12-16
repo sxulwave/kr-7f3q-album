@@ -5,7 +5,7 @@
   --lavender: #b7bcc8;
   --rose: #9a868c;
   --dust: #8d848c;
-  --void: #0b0a0c;
+  --void: #030303;
   --wine: #120c12;
   --plum: #0c0a10;
   --glow: rgba(180, 188, 200, 0.16);
@@ -66,7 +66,7 @@ body {
 .noise {
   position: absolute;
   inset: -20%;
-  opacity: 0.18;
+  opacity: 0.06;
   mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -111,25 +111,10 @@ body {
   transition: transform 1.2s ease;
 }
 
-.panel__glow--intro {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(36, 24, 48, 0.45), transparent 26%),
-    radial-gradient(ellipse at 50% 100%, rgba(28, 18, 36, 0.4), transparent 30%),
-    #050505;
-}
-
-.panel__glow--vow {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(32, 22, 42, 0.35), transparent 24%),
-    radial-gradient(ellipse at 50% 100%, rgba(24, 16, 32, 0.32), transparent 28%),
-    #050505;
-}
-
+.panel__glow--intro,
+.panel__glow--vow,
 .panel__glow--calendar {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(32, 22, 42, 0.32), transparent 24%),
-    radial-gradient(ellipse at 80% 100%, rgba(22, 16, 30, 0.3), transparent 26%),
-    #050505;
+  background: transparent;
 }
 
 .gothic {

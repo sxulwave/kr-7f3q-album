@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0a0c" />
+  <meta name="theme-color" content="#030303" />
   <title>Мистер и Миссис Рыгачки</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,11 +11,10 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Marck+Script&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
   <link rel="stylesheet" href="css/kuromi.css?v=3" />
   <link rel="stylesheet" href="css/jar.css?v=4" />
-  <link rel="stylesheet" href="css/effects.css?v=4" />
-  <link rel="stylesheet" href="css/ornaments.css?v=14" />
+  <link rel="stylesheet" href="css/effects.css?v=5" />
 </head>
 <body>
   <div class="atmosphere" aria-hidden="true">
@@ -24,10 +23,6 @@
     <div class="noise"></div>
     <div class="lace-edge lace-edge--top"></div>
     <div class="lace-edge lace-edge--bottom"></div>
-    <span class="gothic__cross gothic__cross--tl"><img class="ornament" src="img/ornaments/corner.svg?v=8" alt=""></span>
-    <span class="gothic__cross gothic__cross--tr"><img class="ornament" src="img/ornaments/corner.svg?v=8" alt=""></span>
-    <span class="gothic__cross gothic__cross--bl"><img class="ornament" src="img/ornaments/corner.svg?v=8" alt=""></span>
-    <span class="gothic__cross gothic__cross--br"><img class="ornament" src="img/ornaments/corner.svg?v=8" alt=""></span>
   </div>
 
   <main class="journal">
@@ -35,20 +30,60 @@
       <div class="panel__glow panel__glow--intro"></div>
 
       <div class="gothic" aria-hidden="true">
-        <img class="sigil sigil--mark sigil--m1 ornament" src="img/ornaments/mark.svg?v=8" alt="">
-        <img class="sigil sigil--mark sigil--m2 ornament" src="img/ornaments/mark.svg?v=8" alt="">
-        <img class="sigil sigil--star sigil--s1 ornament" src="img/ornaments/star.svg?v=8" alt="">
-        <img class="sigil sigil--star sigil--s2 ornament" src="img/ornaments/star.svg?v=8" alt="">
-        <img class="sigil sigil--star sigil--s3 ornament" src="img/ornaments/star.svg?v=8" alt="">
-        <img class="sigil sigil--star sigil--s4 ornament" src="img/ornaments/star.svg?v=8" alt="">
+        <svg class="gothic__cross gothic__cross--tl" viewBox="0 0 36 48" fill="none">
+          <path d="M18 2v44M6 14h24" stroke="currentColor" stroke-width="0.7" />
+          <path d="M18 2l2.2 4.2h-4.4L18 2Z" fill="currentColor" />
+          <path d="M10 14l8-3.2L26 14" stroke="currentColor" stroke-width="0.45" />
+        </svg>
+        <svg class="gothic__cross gothic__cross--tr" viewBox="0 0 36 48" fill="none">
+          <path d="M18 2v44M6 14h24" stroke="currentColor" stroke-width="0.7" />
+          <path d="M18 2l2.2 4.2h-4.4L18 2Z" fill="currentColor" />
+          <path d="M10 14l8-3.2L26 14" stroke="currentColor" stroke-width="0.45" />
+        </svg>
+        <svg class="gothic__cross gothic__cross--bl" viewBox="0 0 36 48" fill="none">
+          <path d="M18 2v44M6 14h24" stroke="currentColor" stroke-width="0.7" />
+          <path d="M18 2l2.2 4.2h-4.4L18 2Z" fill="currentColor" />
+        </svg>
+        <svg class="gothic__cross gothic__cross--br" viewBox="0 0 36 48" fill="none">
+          <path d="M18 2v44M6 14h24" stroke="currentColor" stroke-width="0.7" />
+          <path d="M18 2l2.2 4.2h-4.4L18 2Z" fill="currentColor" />
+        </svg>
+        <svg class="gothic__lancet gothic__lancet--left" viewBox="0 0 72 240" fill="none">
+          <path d="M8 232V96C8 42 36 8 36 8s28 34 28 88v136" stroke="currentColor" stroke-width="0.8" />
+          <path d="M18 232V104C18 58 36 28 36 28s18 30 18 76v128" stroke="currentColor" stroke-width="0.45" />
+          <path d="M36 28v92" stroke="currentColor" stroke-width="0.4" />
+          <path d="M24 78c8 10 16 10 24 0" stroke="currentColor" stroke-width="0.45" />
+          <path d="M36 62v16M30 70h12" stroke="currentColor" stroke-width="0.45" />
+        </svg>
+        <svg class="gothic__lancet gothic__lancet--right" viewBox="0 0 72 240" fill="none">
+          <path d="M8 232V96C8 42 36 8 36 8s28 34 28 88v136" stroke="currentColor" stroke-width="0.8" />
+          <path d="M18 232V104C18 58 36 28 36 28s18 30 18 76v128" stroke="currentColor" stroke-width="0.45" />
+          <path d="M36 28v92" stroke="currentColor" stroke-width="0.4" />
+          <path d="M24 78c8 10 16 10 24 0" stroke="currentColor" stroke-width="0.45" />
+          <path d="M36 62v16M30 70h12" stroke="currentColor" stroke-width="0.45" />
+        </svg>
       </div>
 
       <div class="intro">
         <div class="intro__plate">
-          <img class="intro__window ornament" src="img/ornaments/frame.svg?v=8" alt="">
+          <svg class="intro__window" viewBox="0 0 680 480" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M46 456V196C46 118 188 62 340 14c152 48 294 104 294 182v260" stroke="currentColor" stroke-width="1.15" />
+            <path d="M46 456h588" stroke="currentColor" stroke-width="1.15" />
+            <path d="M70 440V208C70 138 198 86 340 42c142 44 270 96 270 166v232" stroke="currentColor" stroke-width="0.55" />
+            <path d="M70 440h540" stroke="currentColor" stroke-width="0.55" />
+            <path d="M340 14v34M331 30h18" stroke="currentColor" stroke-width="0.7" />
+            <path d="M340 14l2.4 5h-4.8L340 14Z" fill="currentColor" />
+            <path d="M248 112C286 78 324 62 340 46M432 112C394 78 356 62 340 46" stroke="currentColor" stroke-width="0.5" />
+            <path d="M46 456l14 10M634 456l-14 10M46 196l-12 8M634 196l12 8" stroke="currentColor" stroke-width="0.6" />
+          </svg>
 
           <div class="intro__crest" aria-hidden="true">
-            <img src="img/ornaments/divider.svg?v=8" alt="">
+            <svg viewBox="0 0 240 28" fill="none">
+              <path d="M8 14h78M154 14h78" stroke="currentColor" stroke-width="0.6" />
+              <path d="M120 3v22M110 12h20" stroke="currentColor" stroke-width="0.7" />
+              <path d="M120 3l1.8 3.4h-3.6L120 3Z" fill="currentColor" />
+              <path d="M98 14l10-4 12 4-12 4-10-4Z" stroke="currentColor" stroke-width="0.45" />
+            </svg>
           </div>
 
           <h1 class="intro__title">
@@ -58,10 +93,6 @@
             </span>
           </h1>
 
-          <div class="intro__rule intro__rule--title" aria-hidden="true">
-            <img src="img/ornaments/divider.svg?v=8" alt="">
-          </div>
-
           <div class="together" id="together" hidden>
             <p class="together__label">Вместе уже<span>…</span></p>
             <div class="together__row" data-together-row></div>
@@ -69,7 +100,12 @@
           </div>
 
           <div class="intro__rule" aria-hidden="true">
-            <img src="img/ornaments/divider.svg?v=8" alt="">
+            <svg viewBox="0 0 280 22" fill="none">
+              <path d="M8 11h92M180 11h92" stroke="currentColor" stroke-width="0.6" />
+              <path d="M116 11h48" stroke="currentColor" stroke-width="0.35" />
+              <path d="M140 2v18M133 9h14" stroke="currentColor" stroke-width="0.65" />
+              <path d="M140 2l1.6 3h-3.2L140 2Z" fill="currentColor" />
+            </svg>
           </div>
         </div>
 
@@ -84,7 +120,7 @@
       <div class="panel__glow panel__glow--vow"></div>
       <article class="vow">
         <header class="vow__header">
-          <span class="vow__seal" aria-hidden="true"><img src="img/ornaments/star.svg?v=8" alt=""></span>
+          <span class="vow__seal" aria-hidden="true">✦</span>
           <p class="vow__kicker">признание</p>
           <div class="lace-rule" aria-hidden="true"></div>
         </header>
@@ -209,6 +245,6 @@
   <script src="js/kuromi.js?v=17"></script>
   <script src="js/compliments.js?v=2"></script>
   <script src="js/jar.js?v=6"></script>
-  <script src="js/effects.js?v=3"></script>
+  <script src="js/effects.js?v=4"></script>
 </body>
 </html>
