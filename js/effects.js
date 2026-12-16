@@ -82,6 +82,14 @@
   const ctx = canvas.getContext("2d");
   document.body.append(canvas);
 
+  const starCanvas = document.createElement("canvas");
+  starCanvas.className = "fx-constellation";
+  starCanvas.setAttribute("aria-hidden", "true");
+  const starCtx = starCanvas.getContext("2d");
+  document.body.append(starCanvas);
+  let starRaf = 0;
+  let constellation = null;
+
   const veil = document.createElement("div");
   veil.className = "fx-veil";
   veil.setAttribute("aria-hidden", "true");
@@ -182,6 +190,9 @@
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    starCanvas.width = canvas.width;
+    starCanvas.height = canvas.height;
+    starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     shade.setAttribute("viewBox", "0 0 " + width + " " + height);
     maskRect.setAttribute("width", width);
     maskRect.setAttribute("height", height);
@@ -501,15 +512,54 @@
     if (!img.closest(".entry__photos")) return;
     const entry = img.closest(".entry");
     const comment = entry ? entry.querySelector(".entry__comment") : null;
+    const text = comment ? comment.textContent.trim() : "";
     const figure = document.createElement("figure");
     figure.className = "polaroid";
+    figure.tabIndex = 0;
+    figure.setAttribute("role", "button");
+    figure.setAttribute("aria-pressed", "false");
+    figure.setAttribute("aria-label", "Перевернуть полароид");
     const id = img.currentSrc || img.getAttribute("src") || img.alt || "";
     figure.style.setProperty("--tilt", tiltFromId(id).toFixed(2) + "deg");
+    const flip = document.createElement("div");
+    flip.className = "polaroid__flip";
+    const front = document.createElement("div");
+    front.className = "polaroid__face polaroid__face--front";
+    const back = document.createElement("div");
+    back.className = "polaroid__face polaroid__face--back";
+    back.setAttribute("aria-hidden", "true");
     const caption = document.createElement("figcaption");
-    caption.textContent = comment ? comment.textContent.trim() : "";
-    img.parentNode.insertBefore(figure, img);
-    figure.append(img, caption);
+    caption.textContent = text;
+    if (text) {
+      const para = document.createElement("p");
+      para.className = "polaroid__back-text";
+      para.textContent = text;
+      back.append(para);
+    } else {
+      const mark = document.createElement("span");
+      mark.className = "polaroid__mark";
+      mark.setAttribute("aria-hidden", "true");
+      back.append(mark);
+    }
+    const parent = img.parentNode;
+    parent.insertBefore(figure, img);
+    front.append(img, caption);
+    flip.append(front, back);
+    figure.append(flip);
     if (entry) entry.classList.add("is-polaroid");
+  }
+
+  function setFlipped(card, on) {
+    card.classList.toggle("is-flipped", on);
+    card.setAttribute("aria-pressed", on ? "true" : "false");
+    const front = card.querySelector(".polaroid__face--front");
+    const back = card.querySelector(".polaroid__face--back");
+    if (front) front.setAttribute("aria-hidden", on ? "true" : "false");
+    if (back) back.setAttribute("aria-hidden", on ? "false" : "true");
+  }
+
+  function resetFlips() {
+    document.querySelectorAll(".polaroid.is-flipped").forEach((card) => setFlipped(card, false));
   }
 
   function dressAll(rootNode) {
@@ -523,18 +573,201 @@
     observer.observe(memoryList, { childList: true, subtree: true });
   }
 
+  const STAR_BLOCK = "a, button, input, textarea, select, label, .polaroid, .cal, [data-date], .memory, .chibi, .jar, .jar-note, .fx-candle, .fx-moon";
+  let flipPress = null;
+  let holdTimer = 0;
+  let holdState = null;
+
+  function releaseHeld() {
+    document.querySelectorAll(".polaroid.is-held").forEach((card) => card.classList.remove("is-held"));
+  }
+
+  function cancelHold() {
+    window.clearTimeout(holdTimer);
+    holdTimer = 0;
+    holdState = null;
+  }
+
+  function heartPoints(cx, cy, span) {
+    const raw = [];
+    for (let i = 0; i < 9; i += 1) {
+      const t = Math.PI + (i * Math.PI * 2) / 9;
+      raw.push({
+        x: 16 * Math.sin(t) ** 3,
+        y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))
+      });
+    }
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    raw.forEach((point) => {
+      minX = Math.min(minX, point.x);
+      maxX = Math.max(maxX, point.x);
+      minY = Math.min(minY, point.y);
+      maxY = Math.max(maxY, point.y);
+    });
+    const scale = span / Math.max(1, maxX - minX);
+    const halfW = span / 2;
+    const halfH = ((maxY - minY) * scale) / 2;
+    const pad = 8;
+    const x = Math.min(width - pad - halfW, Math.max(pad + halfW, cx));
+    const y = Math.min(height - pad - halfH, Math.max(pad + halfH, cy));
+    const midX = (minX + maxX) / 2;
+    const midY = (minY + maxY) / 2;
+    return raw.map((point) => ({
+      x: x + (point.x - midX) * scale,
+      y: y + (point.y - midY) * scale
+    }));
+  }
+
+  function showConstellation(x, y) {
+    const span = phone ? 52 : 64;
+    constellation = {
+      born: performance.now(),
+      points: heartPoints(x - span * 0.2, y - span * 0.55, span)
+    };
+    ensureStarLoop();
+  }
+
+  function drawConstellation(now) {
+    starCtx.clearRect(0, 0, width, height);
+    if (!constellation) return;
+    const age = now - constellation.born;
+    const hold = 1200;
+    const fade = 800;
+    const alpha = age <= hold ? 1 : 1 - (age - hold) / fade;
+    if (alpha <= 0) {
+      constellation = null;
+      starCtx.clearRect(0, 0, width, height);
+      return;
+    }
+    const points = constellation.points;
+    const count = points.length;
+    let shown = count;
+    let lineProgress = 1;
+    if (!reduce) {
+      const step = 42;
+      shown = Math.min(count, Math.floor(age / step) + 1);
+      const lineStart = count * step;
+      lineProgress = age < lineStart ? 0 : Math.min(1, (age - lineStart) / 320);
+    }
+    starCtx.save();
+    starCtx.globalAlpha = Math.max(0, alpha);
+    starCtx.lineWidth = 0.8;
+    starCtx.strokeStyle = "rgba(190, 190, 190, 0.45)";
+    starCtx.beginPath();
+    const segments = lineProgress * count;
+    const whole = Math.floor(segments);
+    for (let i = 0; i < whole; i += 1) {
+      const from = points[i];
+      const to = points[(i + 1) % count];
+      starCtx.moveTo(from.x, from.y);
+      starCtx.lineTo(to.x, to.y);
+    }
+    const part = segments - whole;
+    if (part > 0 && whole < count) {
+      const from = points[whole];
+      const to = points[(whole + 1) % count];
+      starCtx.moveTo(from.x, from.y);
+      starCtx.lineTo(from.x + (to.x - from.x) * part, from.y + (to.y - from.y) * part);
+    }
+    starCtx.stroke();
+    starCtx.fillStyle = "rgba(220, 220, 220, 0.9)";
+    for (let i = 0; i < shown; i += 1) {
+      starCtx.beginPath();
+      starCtx.arc(points[i].x, points[i].y, phone ? 1.35 : 1.6, 0, Math.PI * 2);
+      starCtx.fill();
+    }
+    starCtx.restore();
+  }
+
+  function starFrame(now) {
+    if (document.hidden) {
+      starRaf = 0;
+      return;
+    }
+    drawConstellation(now);
+    if (constellation) starRaf = requestAnimationFrame(starFrame);
+    else starRaf = 0;
+  }
+
+  function ensureStarLoop() {
+    if (!constellation || starRaf || document.hidden) return;
+    starRaf = requestAnimationFrame(starFrame);
+  }
+
   document.addEventListener("pointerdown", (event) => {
+    if (event.button > 0) return;
     const card = event.target.closest && event.target.closest(".polaroid");
-    if (card) card.classList.add("is-held");
+    if (card) {
+      card.classList.add("is-held");
+      flipPress = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        card: card,
+        moved: false
+      };
+    } else {
+      flipPress = null;
+    }
+    cancelHold();
+    if (event.target.closest && event.target.closest(STAR_BLOCK)) return;
+    holdState = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    holdTimer = window.setTimeout(() => {
+      if (!holdState) return;
+      showConstellation(holdState.x, holdState.y);
+      holdState = null;
+      holdTimer = 0;
+    }, 500);
   }, { passive: true });
 
-  document.addEventListener("pointerup", () => {
-    document.querySelectorAll(".polaroid.is-held").forEach((card) => card.classList.remove("is-held"));
+  document.addEventListener("pointermove", (event) => {
+    if (flipPress && event.pointerId === flipPress.id && !flipPress.moved) {
+      const dx = event.clientX - flipPress.x;
+      const dy = event.clientY - flipPress.y;
+      if (dx * dx + dy * dy > 64) flipPress.moved = true;
+    }
+    if (!holdState || event.pointerId !== holdState.id) return;
+    const dx = event.clientX - holdState.x;
+    const dy = event.clientY - holdState.y;
+    if (dx * dx + dy * dy > 100) cancelHold();
   }, { passive: true });
 
-  document.addEventListener("pointercancel", () => {
-    document.querySelectorAll(".polaroid.is-held").forEach((card) => card.classList.remove("is-held"));
+  document.addEventListener("pointerup", (event) => {
+    releaseHeld();
+    if (holdState && event.pointerId === holdState.id) cancelHold();
+    if (!flipPress || event.pointerId !== flipPress.id) return;
+    const press = flipPress;
+    flipPress = null;
+    if (press.moved) return;
+    if (!press.card.contains(event.target)) return;
+    setFlipped(press.card, !press.card.classList.contains("is-flipped"));
   }, { passive: true });
+
+  document.addEventListener("pointercancel", (event) => {
+    releaseHeld();
+    if (!holdState || event.pointerId === holdState.id) cancelHold();
+    if (flipPress && (!event.pointerId || event.pointerId === flipPress.id)) flipPress = null;
+  }, { passive: true });
+
+  document.addEventListener("keydown", (event) => {
+    const card = event.target.closest && event.target.closest(".polaroid");
+    if (!card) return;
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    setFlipped(card, !card.classList.contains("is-flipped"));
+  });
+
+  window.addEventListener("scroll", cancelHold, true);
+
+  const memoryRoot = document.querySelector(".memory");
+  if (memoryRoot) {
+    new MutationObserver(() => {
+      if (memoryRoot.hidden || !memoryRoot.classList.contains("is-open")) resetFlips();
+    }).observe(memoryRoot, { attributes: true, attributeFilter: ["class", "hidden"] });
+  }
 
   window.addEventListener("pointermove", onPointer, { passive: true });
   window.addEventListener("pointerdown", onPointer, { passive: true });
@@ -544,9 +777,12 @@
     if (document.hidden) {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      if (starRaf) cancelAnimationFrame(starRaf);
+      starRaf = 0;
       return;
     }
     ensureLoop();
+    ensureStarLoop();
   });
   new MutationObserver(queueShift).observe(root, { attributes: true, attributeFilter: ["class"] });
 
