@@ -211,13 +211,15 @@
       const shift = fogTime * FX.fog.speeds[i];
       const y = base + i * (height * 0.035);
       const amp = 14 + i * 9;
+      const wave = (x) => y + Math.sin((x + shift) * 0.007 + i * 1.4) * amp;
       ctx.beginPath();
-      ctx.moveTo(0, height);
-      ctx.lineTo(0, y);
-      for (let x = 0; x <= width; x += 36) {
-        ctx.lineTo(x, y + Math.sin((x + shift) * 0.007 + i * 1.4) * amp);
+      ctx.moveTo(-40, height + 40);
+      ctx.lineTo(-40, wave(-40));
+      for (let x = -40; x < width + 40; x += 12) {
+        ctx.lineTo(x, wave(x));
       }
-      ctx.lineTo(width, height);
+      ctx.lineTo(width + 40, wave(width + 40));
+      ctx.lineTo(width + 40, height + 40);
       ctx.closePath();
       ctx.globalAlpha = FX.fog.alpha[i];
       ctx.fillStyle = FX.fog.color;
